@@ -1,0 +1,308 @@
+:root {
+  --bg: #121412;
+  --text: #fff;
+  --muted: #adb5bd;
+  --maxw: 1200px;
+  --card-radius: 14px;
+  --lang: en;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: "Roboto", system-ui, -apple-system, Segoe UI, Roboto, Helvetica,
+    Arial;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.5;
+  font-size: clamp(14px, 1.6vw, 18px);
+}
+
+/* page */
+.wrap {
+  max-width: var(--maxw);
+  margin-inline: auto;
+  padding-inline: clamp(16px, 4vw, 32px);
+}
+
+/* header */
+.site-header {
+  position: sticky;
+  top: 0;
+  height: 50px;
+  z-index: 20;
+  background: rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(8px) saturate(120%);
+}
+
+.nav a {
+  grid-template-columns: auto 10px auto;
+  color: #fff;
+  text-decoration: underline;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  display: flex;
+  align-items: center;
+  margin-top: 20px;
+}
+
+.menu {
+  display: flex;
+  justify-content: center;
+  gap: clamp(12px, 3vw, 28px);
+}
+
+.menu_link {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+  opacity: 0.85;
+}
+
+.menu_link:hover {
+  opacity: 1;
+  text-decoration: underline red;
+  text-underline-offset: 4px;
+}
+
+.divider {
+  width: 100%;
+  border: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  margin: 0;
+}
+
+/* hero banner */
+.hero {
+  min-height: 78vh;
+  display: grid;
+  align-items: center;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.75)),
+    url("https://assets.codepen.io/7843405/top-skyline-mountains.png")
+      center/cover no-repeat;
+}
+
+.hero_inner {
+  padding-block: clamp(40px, 9vw, 110px);
+  /*I found vw online*/
+  margin-left: 50px;
+}
+
+.hero_title {
+  font-size: clamp(42px, 9vw, 92px);
+  margin: 0 0 10px 0;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.45);
+}
+
+.hero_desc {
+  max-width: 52ch;
+  margin: 0 0 24px 0;
+  color: #e9ecef;
+}
+
+.hero_ctas {
+  display: flex;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 12px 18px;
+  background: #e33;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+.btn-ghost {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #fff;
+}
+
+/* tours */
+.tours {
+  padding-block: clamp(36px, 7vw, 72px);
+  background: linear-gradient(180deg, #151715, #121412);
+  margin-left: 125px;
+}
+
+.tours_head {
+  margin-bottom: 24px;
+}
+
+.grid {
+  display: grid;
+  gap: clamp(14px, 2.5vw, 24px);
+  grid-template-columns: repeat(auto-fit, minmax(220px, 10px));
+}
+
+.card {
+  position: relative;
+  border-radius: var(--card-radius);
+  overflow: hidden;
+  background: #222;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+}
+
+.card_img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  display: block;
+}
+
+.card_fade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0) 40%,
+    rgba(0, 0, 0, 0.6) 100%
+  );
+}
+
+.card_meta {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 14px;
+  margin-left: 60px;
+}
+
+.card_title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+}
+
+.card_sub {
+  margin: 4px 0 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* bottom hero banner and CTAs */
+.cta {
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.85)),
+    url("https://assets.codepen.io/7843405/bottom_road.png") center/cover
+      no-repeat;
+}
+
+.cta_inner {
+  padding-block: clamp(40px, 9vw, 110px);
+  margin-left: 50px;
+}
+
+.cta_title {
+  font-size: clamp(32px, 7.5vw, 72px);
+  margin: 0 0 16px 0;
+  font-weight: 900;
+  max-width: 18ch;
+}
+
+.play {
+  width: 20px;
+  height: 20px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  font-size: 12px;
+}
+
+.cta_desc {
+  max-width: 60ch;
+  margin: 0 0 22px 0;
+  color: #e9ecef;
+}
+
+.cta_videos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 500px));
+  gap: 16px;
+  max-width: 640px;
+}
+
+.vid {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.vid img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  display: block;
+}
+
+.vid_play {
+  position: absolute;
+  inset: auto auto 10px 10px;
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.socialbar {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  margin-top: 40px;
+}
+
+.icon img {
+  width: 22px;
+  height: 22px;
+  display: block;
+  opacity: 0.8;
+}
+
+.icon img:hover {
+  opacity: 1;
+}
+
+/* responsive */
+@media (max-width: 900px) {
+  .hero_points {
+    grid-template-columns: repeat(2, 10px);
+  }
+}
+
+@media (max-width: 640px) {
+  .menu {
+    display: none;
+  }
+
+  .hero_inner {
+    text-align: left;
+  }
+
+  .hero_points {
+    grid-template-columns: 10px;
+  }
+
+  .cta_videos {
+    grid-template-columns: 10px;
+  }
+}

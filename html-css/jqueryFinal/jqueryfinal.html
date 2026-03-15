@@ -1,0 +1,97 @@
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Star Wars Randomizer</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&family=Rajdhani:wght@400;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+ <div class="box">
+    <button id="generate-characters">Generate Star Wars Characters</button>
+
+    <div class="image-frame loading" aria-busy="true">
+      <div class="spinner" aria-hidden="true"></div>
+      <img src="" class="character-img" alt="Character Image" />
+    </div>
+
+    <h1 class="name"></h1>
+
+    <div class="details">
+      <p><span class="label">Species:</span> <span class="species">---</span></p>
+      <p><span class="label">Homeworld:</span> <span class="homeworld">---</span></p>
+      <p><span class="label">Affiliation:</span> <span class="affiliations">---</span></p>
+    </div>
+  </div>
+
+
+  <script src="https://code.jquery.com/jquery-3.2.1.min.js"></script>
+  <script>
+  $(function () {
+    const $btn = $("#generate-characters");
+    const $name = $("h1.name");
+    const $img = $(".character-img");
+    const $frame = $(".image-frame");
+
+    const $species = $(".species");
+    const $homeworld = $(".homeworld");
+    const $affiliations = $(".affiliations");
+
+    function setLoading(isLoading) {
+      $frame.toggleClass("loading", isLoading).attr("aria-busy", isLoading ? "true" : "false");
+      $img.toggleClass("is-visible", false);
+    } // I got some help from chatgpt to figure this one out
+
+    function loadRandomCharacter() {
+      const randomNumber = Math.floor(Math.random() * 88) + 1;
+
+      $btn.prop("disabled", true).text("Loading...");
+      $name.text("");
+      $species.text("---");
+      $homeworld.text("---");
+      $affiliations.text("---");
+
+      $img.attr("src", "").attr("alt", "Loading character...");
+      setLoading(true);
+
+      $.getJSON(`https://akabab.github.io/starwars-api/api/id/${randomNumber}.json`)
+        .done(function (data) {
+          $name.text(data.name || "Unknown");
+
+          $species.text(data.species || "Unknown");
+          $homeworld.text(data.homeworld || "Unknown");
+
+          const aff = Array.isArray(data.affiliations) && data.affiliations.length
+            ? data.affiliations.join(", ")
+            : "Unknown";
+          $affiliations.text(aff);
+
+          $img.one("load", function () {
+            setLoading(false);
+            requestAnimationFrame(() => $img.addClass("is-visible"));
+          });
+
+          $img.attr("src", data.image).attr("alt", data.name || "Character");
+        })
+        .fail(function () {
+          setLoading(false);
+          $name.text("Oops, couldn’t load a character. Try again.");
+        })
+        .always(function () {
+          $btn.prop("disabled", false).text("Generate Star Wars Characters");
+        });
+    }
+
+    loadRandomCharacter();
+    $btn.on("click", loadRandomCharacter);
+  });
+</script>
+
+</body>

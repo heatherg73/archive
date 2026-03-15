@@ -1,0 +1,94 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: roboto;
+  line-height: 1.6;
+}
+
+.nav-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #ffffff;
+  position: relative;
+  padding: 37px 48px;
+  border-bottom: 1px solid #e2e2e2;
+}
+
+.nav-container .logo a {
+  color: #000;
+  font-size: 25px;
+  text-decoration: none;
+}
+
+.nav-links a {
+  margin-left: 24px;
+  color: #000;
+  font-size: 25px;
+  padding-right: 48px;
+  padding-left: 48px;
+}
+
+.nav-links a:hover {
+  text-decoration: underline;
+}
+
+/* Hero Banner Styling */
+.hero-banner {
+  position: relative;
+  height: 800px;
+  background: linear-gradient(
+      180.43deg,
+      rgba(0, 0, 0, 0.6) 0%,
+      rgba(0, 0, 0, 0.8) 100%
+    ),
+    url("https://images.unsplash.com/photo-1673023238875-58f1377258cc?crop=entropy&cs=srgb&fm=jpg&ixid=M3wzMjM4NDZ8MHwxfHJhbmRvbXx8fHx8fHx8fDE3NTY1NjY4NzZ8&ixlib=rb-4.1.0&q=85") center / cover no-repeat;
+}
+
+.hero-content {
+  position: absolute;
+  display: block;
+  width: auto;
+  height: auto;
+  text-align: left;
+  top: 25%;
+  left: 5%;
+  color: #fff;
+}
+
+.hero-content h1 {
+  font-size: 64px;
+  margin-bottom: 8px;
+  font-weight: lighter;
+  line-height: normal;
+  color: #fff;
+}
+
+.hero-content p {
+  font-size: 30px;
+  margin-bottom: 16px;
+  padding-top: 15px;
+  letter-spacing: 1px;
+  font-weight: lighter;
+  color: #fff;
+}
+
+.hero-content .btn {
+  display: inline-block;
+  padding: 8px 35px;
+  background-color: #ffffff;
+  color: #000000;
+  text-decoration: none;
+  font-weight: 500;
+  text-align: center;
+  vertical-align: middle;
+  font-size: 20px;
+}
+
+.hero-content .btn:hover {
+  background-color: #ffffff;
+}
